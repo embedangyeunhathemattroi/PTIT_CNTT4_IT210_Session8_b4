@@ -1,0 +1,25 @@
+ PHẦN 1 – GIẢI PHÁP (NGẮN GỌN)
+Input / Output
+Input: username, password, confirmPassword
+
+Output: đăng ký thành công hoặc lỗi “mật khẩu không khớp”
+
+Giải pháp 1 (Controller if-else)
+So sánh trực tiếp trong controller
+
+Dùng if(password.equals(confirmPassword))
+ Nhược điểm: dễ lặp code, không clean
+
+Giải pháp 2 (Custom Validation)
+Tạo annotation @PasswordMatch gắn trên DTO
+
+So sánh 2 field trong validator
+
+Ưu điểm: clean, tái sử dụng, chuẩn production
+ PHẦN 2 – SO SÁNH (NGẮN GỌN)
+Tiêu chí	if-else	Custom Validation
+Code	nhiều	gọn
+Tái sử dụng	kém	tốt
+Clean code	không	có
+Best practice	không	có
+Chọn: Custom Validation

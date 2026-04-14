@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body>
+
+<h2>Đăng ký</h2>
+
+<form th:action="@{/register}" method="post" th:object="${registerDTO}">
+
+    <div>
+        <label>Username:</label>
+        <input type="text" th:field="*{username}">
+        <p th:errors="*{username}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Password:</label>
+        <input type="password" th:field="*{password}">
+        <p th:errors="*{password}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Confirm Password:</label>
+        <input type="password" th:field="*{confirmPassword}">
+        <p th:errors="*{confirmPassword}" style="color:red"></p>
+    </div>
+
+    <button type="submit">Register</button>
+
+</form>
+
+</body>
+</html>
